@@ -1,0 +1,426 @@
+{
+  "source": "https://docs.google.com/document/d/1XUtlV1dqSbNWeTNW-NfHdfakFCQWOebbEI4VxVKA2pQ",
+  "introduction": "Your primary and secondary personas reflect the cognitive postures you currently tend to engage most readily. They are not fixed personality traits or limits on your capabilities. Each persona is a tool you can intentionally engage and switch between depending on the task, situation, and desired outcome.",
+  "reports": {
+    "Dreamer+Planner": {
+      "title": "Dreamer + Planner",
+      "tagline": "Exploring possibilities → Creating structure",
+      "heading": "Your dreamer + planner persona combination",
+      "introduction": [
+        "When you engage your dreamer persona first, you begin by exploring possibilities, imagining what could be, and considering alternatives beyond current constraints. Switching to your planner persona allows you to organize those possibilities into strategies, priorities, and actionable plans.",
+        "Together, these cognitive postures help bridge imagination and structure. You can explore ambitious ideas while developing the practical pathways needed to pursue them. This combination is particularly useful when developing new strategies, solving complex challenges, or turning a vision into a workable plan."
+      ],
+      "strengths": [
+        {
+          "title": "Creative Strategic Thinking",
+          "text": "You can generate possibilities and then evaluate how to make them achievable, connecting imaginative thinking with practical strategy."
+        },
+        {
+          "title": "Vision and Structure",
+          "text": "You can articulate what the future might look like and organize the steps, resources, and milestones necessary to move toward it."
+        },
+        {
+          "title": "Connecting Ideas and Details",
+          "text": "You can explore relationships others may overlook while identifying the dependencies and practical considerations that influence success."
+        },
+        {
+          "title": "Anticipating Possibilities",
+          "text": "You can imagine alternative futures and prepare strategies for the opportunities and challenges each may present."
+        },
+        {
+          "title": "Reframing and Problem-Solving",
+          "text": "You can approach challenges creatively before switching to structured analysis to identify feasible solutions."
+        }
+      ],
+      "challengeIntro": "When these two postures are engaged without sufficient movement toward execution, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Extended Ideation",
+          "text": "Continuing to explore possibilities after sufficient options have emerged."
+        },
+        {
+          "title": "Overplanning",
+          "text": "Refining strategies rather than committing to action."
+        },
+        {
+          "title": "Difficulty Prioritizing",
+          "text": "Managing competing ideas and multiple potential pathways."
+        },
+        {
+          "title": "Delayed Execution",
+          "text": "Waiting for a more complete vision or plan before proceeding."
+        }
+      ],
+      "perspective": "From a Doer perspective",
+      "perceptions": [
+        {
+          "title": "Impatience",
+          "text": "\"We have enough ideas and plans. When are we starting?\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"They keep revisiting decisions.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"We're spending too much time discussing what could happen.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Creative exploration and strategic preparation may be interpreted as avoidance of execution."
+        }
+      ],
+      "reframe": "\"I can explore what could be and organize how to make it possible. The next step is knowing when to stop planning and start doing.\""
+    },
+    "Dreamer+Doer": {
+      "title": "Dreamer + Doer",
+      "tagline": "Exploring possibilities → Taking action",
+      "heading": "Your dreamer + doer persona combination",
+      "introduction": [
+        "When you engage your dreamer persona first, you begin by exploring possibilities, imagining new approaches, and identifying opportunities. Switching to your doer persona allows you to transform those ideas into immediate, purposeful action.",
+        "Together, these cognitive postures connect imagination with execution. You can move from identifying what might be possible to testing ideas, initiating activities, and creating tangible results. This combination is particularly useful when innovation requires experimentation, entrepreneurial initiative, or rapid movement from concept to action."
+      ],
+      "strengths": [
+        {
+          "title": "Turning Ideas into Action",
+          "text": "You can move from imagining possibilities to taking concrete steps that test whether those possibilities can become reality."
+        },
+        {
+          "title": "Innovation Through Experimentation",
+          "text": "You can generate unconventional ideas and learn through practical application rather than relying exclusively on theoretical evaluation."
+        },
+        {
+          "title": "Initiative and Momentum",
+          "text": "You can recognize emerging opportunities and begin acting on them before every detail has been resolved."
+        },
+        {
+          "title": "Adaptability",
+          "text": "You can explore alternative approaches and switch quickly into action when circumstances change or new information becomes available."
+        },
+        {
+          "title": "Inspiring Through Action",
+          "text": "You can communicate an exciting possibility and demonstrate commitment by taking the first steps toward achieving it."
+        }
+      ],
+      "challengeIntro": "When possibility thinking and action dominate without sufficient planning, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Impulsive Execution",
+          "text": "Acting on exciting ideas before evaluating feasibility."
+        },
+        {
+          "title": "Overlooking Dependencies",
+          "text": "Missing important resources, timelines, or constraints."
+        },
+        {
+          "title": "Shifting Priorities",
+          "text": "Starting new initiatives before completing existing commitments."
+        },
+        {
+          "title": "Inconsistent Processes",
+          "text": "Moving quickly without establishing repeatable methods."
+        }
+      ],
+      "perspective": "From a Planner perspective",
+      "perceptions": [
+        {
+          "title": "Concern",
+          "text": "\"They move before thinking through the details.\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"They keep changing direction.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"We need a plan before committing resources.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Creativity and initiative may be interpreted as recklessness or lack of discipline."
+        }
+      ],
+      "reframe": "\"I can imagine possibilities and act on them. Engaging my planner persona helps ensure that my enthusiasm becomes sustainable progress.\""
+    },
+    "Planner+Dreamer": {
+      "title": "Planner + Dreamer",
+      "tagline": "Establishing structure → Exploring alternatives",
+      "heading": "Your planner + dreamer persona combination",
+      "introduction": [
+        "When you engage your planner persona first, you begin by examining objectives, organizing information, and identifying the conditions required for success. Switching to your dreamer persona allows you to challenge assumptions, explore alternatives, and imagine possibilities beyond the original plan.",
+        "Together, these cognitive postures connect structured thinking with creative exploration. You can establish a practical foundation while remaining open to new ideas and alternative approaches. This combination is particularly useful when solving complex problems, improving existing systems, or developing strategies that require both rigor and imagination."
+      ],
+      "strengths": [
+        {
+          "title": "Structured Creativity",
+          "text": "You can establish clear objectives and constraints before exploring inventive approaches to achieving them."
+        },
+        {
+          "title": "Strategic Problem-Solving",
+          "text": "You can analyze a challenge systematically and then explore possibilities that conventional planning might overlook."
+        },
+        {
+          "title": "Improving Existing Systems",
+          "text": "You can understand how current processes work and imagine how they might be redesigned or improved."
+        },
+        {
+          "title": "Evaluating Opportunities",
+          "text": "You can examine an idea's practical requirements while remaining open to unconventional possibilities."
+        },
+        {
+          "title": "Balancing Precision and Imagination",
+          "text": "You can use structure to guide creative thinking without allowing established processes to eliminate innovation."
+        }
+      ],
+      "challengeIntro": "When structured thinking and exploration dominate without execution, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Analysis Paralysis",
+          "text": "Continuing to examine possibilities without reaching a decision."
+        },
+        {
+          "title": "Excessive Evaluation",
+          "text": "Subjecting early ideas to detailed scrutiny before they have developed."
+        },
+        {
+          "title": "Perfectionism",
+          "text": "Seeking an ideal solution before committing to implementation."
+        },
+        {
+          "title": "Delayed Momentum",
+          "text": "Spending too much time balancing feasibility and creative alternatives."
+        }
+      ],
+      "perspective": "From a Doer perspective",
+      "perceptions": [
+        {
+          "title": "Impatience",
+          "text": "\"They keep analyzing instead of acting.\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"Every solution seems to generate another question.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"We need to make a decision and move forward.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Thorough evaluation and creative exploration may be mistaken for indecision."
+        }
+      ],
+      "reframe": "\"I can create structure and challenge it when necessary. My strength is knowing how to explore better possibilities without losing sight of the need to act.\""
+    },
+    "Planner+Doer": {
+      "title": "Planner + Doer",
+      "tagline": "Creating structure → Executing the plan",
+      "heading": "Your planner + doer persona combination",
+      "introduction": [
+        "When you engage your planner persona first, you begin by establishing objectives, organizing priorities, and identifying the steps required for success. Switching to your doer persona allows you to execute those plans, manage commitments, and deliver measurable results.",
+        "Together, these cognitive postures connect preparation with execution. You can translate objectives into structured activities and follow through with purposeful action. This combination is particularly useful when managing projects, coordinating resources, meeting deadlines, or delivering outcomes that require both precision and accountability."
+      ],
+      "strengths": [
+        {
+          "title": "Structured Execution",
+          "text": "You can translate objectives into actionable plans and carry them through to completion."
+        },
+        {
+          "title": "Operational Discipline",
+          "text": "You can establish priorities, processes, and timelines while maintaining attention to the activities required to deliver results."
+        },
+        {
+          "title": "Reliability and Follow-Through",
+          "text": "You can clarify commitments, organize responsibilities, and consistently move work toward completion."
+        },
+        {
+          "title": "Managing Complexity",
+          "text": "You can break complicated initiatives into manageable activities and execute them in a logical sequence."
+        },
+        {
+          "title": "Anticipating and Resolving Obstacles",
+          "text": "You can identify potential challenges during planning and take decisive action when adjustments become necessary."
+        }
+      ],
+      "challengeIntro": "When structure and execution dominate without sufficient exploration, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Limited Exploration",
+          "text": "Moving toward established solutions before considering alternative possibilities."
+        },
+        {
+          "title": "Resistance to Disruption",
+          "text": "Finding unexpected changes frustrating when plans are already underway."
+        },
+        {
+          "title": "Process Dependency",
+          "text": "Relying on existing methods even when innovation might produce better results."
+        },
+        {
+          "title": "Premature Commitment",
+          "text": "Executing a well-developed plan without revisiting whether it remains the best approach."
+        }
+      ],
+      "perspective": "From a Dreamer perspective",
+      "perceptions": [
+        {
+          "title": "Constriction",
+          "text": "\"They focus on what is practical instead of what is possible.\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"They want a plan before exploring the idea.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"They are shutting down creativity too early.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Operational discipline and commitment may be mistaken for rigidity or lack of imagination."
+        }
+      ],
+      "reframe": "\"I can organize what needs to happen and execute with discipline. Engaging my dreamer persona helps me question whether we are pursuing the best possible outcome.\""
+    },
+    "Doer+Dreamer": {
+      "title": "Doer + Dreamer",
+      "tagline": "Taking action → Exploring new possibilities",
+      "heading": "Your doer + dreamer persona combination",
+      "introduction": [
+        "When you engage your doer persona first, you begin by taking action, addressing immediate priorities, and creating forward momentum. Switching to your dreamer persona allows you to discover new possibilities, rethink approaches, and imagine alternative ways to achieve the desired outcome.",
+        "Together, these cognitive postures connect action with exploration. You can learn through experience, recognize opportunities as they emerge, and adapt your approach while maintaining momentum. This combination is particularly useful in rapidly changing environments, entrepreneurial ventures, problem-solving situations, and initiatives where progress generates new insights."
+      ],
+      "strengths": [
+        {
+          "title": "Action-Oriented Innovation",
+          "text": "You can begin working on a challenge and use what you learn to generate new ideas and alternative solutions."
+        },
+        {
+          "title": "Learning Through Experience",
+          "text": "You can gather practical insights through action and use those experiences to imagine better approaches."
+        },
+        {
+          "title": "Rapid Adaptability",
+          "text": "You can respond quickly to emerging situations while exploring new opportunities created by changing circumstances."
+        },
+        {
+          "title": "Initiative and Creativity",
+          "text": "You can take the first step without requiring perfect conditions and discover additional possibilities through engagement."
+        },
+        {
+          "title": "Overcoming Stagnation",
+          "text": "You can create movement when progress has stalled and introduce fresh thinking when existing approaches are not working."
+        }
+      ],
+      "challengeIntro": "When action and possibility thinking dominate without sufficient structure, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Reactive Decision-Making",
+          "text": "Acting quickly without fully considering dependencies or consequences."
+        },
+        {
+          "title": "Frequent Changes in Direction",
+          "text": "Pursuing new opportunities before previous activities are complete."
+        },
+        {
+          "title": "Limited Documentation",
+          "text": "Focusing on progress without establishing clear processes or records."
+        },
+        {
+          "title": "Inconsistent Follow-Through",
+          "text": "Allowing new possibilities to interrupt existing commitments."
+        }
+      ],
+      "perspective": "From a Planner perspective",
+      "perceptions": [
+        {
+          "title": "Concern",
+          "text": "\"They are acting without a clear strategy.\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"Every new idea changes our priorities.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"We need structure and consistency.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Initiative and adaptability may be mistaken for unpredictability or lack of focus."
+        }
+      ],
+      "reframe": "\"I can create momentum and discover possibilities through action. Engaging my planner persona helps me turn those discoveries into deliberate, sustainable progress.\""
+    },
+    "Doer+Planner": {
+      "title": "Doer + Planner",
+      "tagline": "Taking action → Establishing structure",
+      "heading": "Your doer + planner persona combination",
+      "introduction": [
+        "When you engage your doer persona first, you begin by identifying what needs attention, making decisions, and moving into action. Switching to your planner persona allows you to organize the work, establish priorities, and create the structure needed to sustain progress.",
+        "Together, these cognitive postures connect decisive action with disciplined organization. You can initiate progress quickly while introducing processes, milestones, and accountability as the work develops. This combination is particularly useful when responding to urgent challenges, leading operational initiatives, implementing improvements, or managing situations where immediate action must be followed by coordinated execution."
+      ],
+      "strengths": [
+        {
+          "title": "Decisive Execution",
+          "text": "You can initiate action promptly and then establish the structure needed to guide activities toward completion."
+        },
+        {
+          "title": "Practical Problem-Solving",
+          "text": "You can address immediate challenges while identifying the processes and resources required to prevent recurring problems."
+        },
+        {
+          "title": "Building Structure Through Action",
+          "text": "You can use practical experience to determine which procedures, priorities, and controls are necessary."
+        },
+        {
+          "title": "Accountability and Results",
+          "text": "You can establish clear expectations, take ownership of commitments, and organize follow-through."
+        },
+        {
+          "title": "Maintaining Momentum",
+          "text": "You can begin moving toward an objective while refining plans and processes as additional information becomes available."
+        }
+      ],
+      "challengeIntro": "When execution and structure dominate without sufficient exploration, potential challenges include:",
+      "challenges": [
+        {
+          "title": "Premature Action",
+          "text": "Beginning work before considering alternative approaches."
+        },
+        {
+          "title": "Narrowing Possibilities",
+          "text": "Prioritizing immediate solutions over longer-term innovation."
+        },
+        {
+          "title": "Overemphasis on Efficiency",
+          "text": "Focusing on completing work rather than questioning whether it is the right work."
+        },
+        {
+          "title": "Difficulty Reconsidering Decisions",
+          "text": "Becoming committed to an approach once execution and planning are underway."
+        }
+      ],
+      "perspective": "From a Dreamer perspective",
+      "perceptions": [
+        {
+          "title": "Impatience",
+          "text": "\"They want to act before exploring possibilities.\""
+        },
+        {
+          "title": "Frustration",
+          "text": "\"They focus on completing tasks instead of imagining alternatives.\""
+        },
+        {
+          "title": "Stress Signal",
+          "text": "\"We haven't considered what else might be possible.\""
+        },
+        {
+          "title": "Misread Strength",
+          "text": "Decisiveness and practical organization may be mistaken for an unwillingness to innovate."
+        }
+      ],
+      "reframe": "\"I can take action and build the structure needed to sustain results. Engaging my dreamer persona helps me explore possibilities before committing too quickly to a particular direction.\""
+    }
+  }
+}

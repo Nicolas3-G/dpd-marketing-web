@@ -1,0 +1,273 @@
+{
+  "source": "https://docs.google.com/document/d/1GGa9_2JsSfkeaaIH1FBQ06zkddlxbsy-2bWKUuKmfno",
+  "description": "Expand your range by practicing your least-expressed persona.",
+  "reports": {
+    "Dreamer": {
+      "title": "Your Dreamer persona",
+      "introduction": [
+        "The Dreamer Persona is a visionary, exploring possibilities, challenging assumptions, and imagining what could be. Dreamers bring curiosity, creativity, imagination, and a possibility-oriented willset (intentional drive) and mindset to their work.",
+        "Your Dreamer persona scored lowest in this assessment, revealing an opportunity to strengthen your exploratory cognitive posture (active thinking mode). This is not a limitation, but an opportunity to expand your cognitive and behavioral range.",
+        "Developing your Dreamer persona is not about changing who you are. It is about expanding your ability to engage the appropriate persona in response to what the moment requires."
+      ],
+      "strengths": [
+        {
+          "title": "Vision and Possibility Thinking",
+          "text": "Practice looking beyond current circumstances and limitations. Explore what could be rather than focusing exclusively on what already exists."
+        },
+        {
+          "title": "Creativity and Innovation",
+          "text": "Challenge conventional approaches, explore alternative solutions, and allow yourself to generate ideas without immediately evaluating their feasibility."
+        },
+        {
+          "title": "Big-Picture Thinking",
+          "text": "Develop your ability to look beyond immediate tasks and recognize broader opportunities, relationships, and long-term possibilities."
+        },
+        {
+          "title": "Curiosity and Exploration",
+          "text": "Practice asking open-ended questions, challenging assumptions, and exploring unfamiliar perspectives without needing immediate answers."
+        },
+        {
+          "title": "Comfort with Ambiguity",
+          "text": "Strengthen your ability to remain open to uncertainty, incomplete information, and emerging possibilities without prematurely seeking structure or closure."
+        }
+      ],
+      "barrierIntro": "When your Dreamer persona is less expressed, you may experience:",
+      "barriers": [
+        "Premature Evaluation of Ideas",
+        "Overreliance on Existing Methods",
+        "Discomfort with Ambiguity",
+        "Prioritizing Practicality Over Possibility"
+      ],
+      "perspectives": [
+        {
+          "title": "From a Planner perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They keep us grounded in reality.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“We may be planning around too few possibilities.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We're creating structure before fully exploring our options.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Expanding possibilities before establishing structure."
+            }
+          ]
+        },
+        {
+          "title": "From a Doer perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They keep us focused on practical outcomes.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“We may be missing better ways to achieve our goals.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We're moving forward without exploring alternatives.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Discovering new possibilities before committing to action."
+            }
+          ]
+        }
+      ],
+      "engageTitle": "When to engage your Dreamer persona",
+      "engage": [
+        "When new possibilities or opportunities need to be explored.",
+        "When existing approaches are no longer producing desired results.",
+        "When assumptions need to be challenged.",
+        "When vision, creativity, or innovation is needed."
+      ],
+      "reframe": "“I do not need to change who I am to expand what I am capable of. I can intentionally engage my Dreamer persona when the moment requires curiosity, imagination, and possibility thinking.”"
+    },
+    "Planner": {
+      "title": "Your Planner persona",
+      "introduction": [
+        "The Planner Persona is a strategist, transforming possibilities into structured, achievable courses of action. Planners bring clarity, organization, foresight, and a preparation-oriented willset (intentional drive) and mindset to their work.",
+        "Your Planner persona scored lowest in this assessment, revealing an opportunity to strengthen your structuring cognitive posture (active thinking mode). This is not a limitation, but an opportunity to expand your cognitive and behavioral range.",
+        "Developing your Planner persona is not about changing who you are. It is about expanding your ability to engage the appropriate persona in response to what the moment requires."
+      ],
+      "strengths": [
+        {
+          "title": "Strategic Thinking",
+          "text": "Practice connecting ideas and desired outcomes to clearly defined courses of action. Consider what must happen to turn possibilities into achievable goals."
+        },
+        {
+          "title": "Organization and Structure",
+          "text": "Develop your ability to organize information, establish priorities, and break complex objectives into manageable steps."
+        },
+        {
+          "title": "Analytical Thinking",
+          "text": "Practice evaluating information, comparing alternatives, and making informed recommendations based on relevant facts and evidence."
+        },
+        {
+          "title": "Foresight and Risk Management",
+          "text": "Strengthen your ability to anticipate challenges, identify dependencies, and consider potential consequences before committing to action."
+        },
+        {
+          "title": "Resource and Time Management",
+          "text": "Practice identifying the people, time, tools, and resources required to achieve an outcome. Establish realistic expectations and measurable milestones."
+        }
+      ],
+      "barrierIntro": "When your Planner persona is less expressed, you may experience:",
+      "barriers": [
+        "Moving Forward Without Sufficient Preparation",
+        "Overlooking Dependencies or Risks",
+        "Difficulty Establishing Clear Priorities",
+        "Underestimating Resource and Time Requirements"
+      ],
+      "perspectives": [
+        {
+          "title": "From a Dreamer perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They keep possibilities open and flexible.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“Our ideas lack a clear path forward.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We have a vision but no roadmap.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Transforming possibilities into structured, achievable plans."
+            }
+          ]
+        },
+        {
+          "title": "From a Doer perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They don't unnecessarily complicate things.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“We lack the clarity needed to execute effectively.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We're taking action without sufficient direction.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Creating the structure and clarity necessary for coordinated execution."
+            }
+          ]
+        }
+      ],
+      "engageTitle": "When to engage your Planner persona",
+      "engage": [
+        "When possibilities need to become actionable plans.",
+        "When priorities, resources, or responsibilities need clarification.",
+        "When risks, dependencies, or consequences need consideration.",
+        "When structure, coordination, or preparation is needed."
+      ],
+      "reframe": "“I do not need to change who I am to expand what I am capable of. I can intentionally engage my Planner persona when the moment requires clarity, structure, and strategic preparation.”"
+    },
+    "Doer": {
+      "title": "Your Doer persona",
+      "introduction": [
+        "The Doer Persona is an implementer, transforming ideas and plans into action and commitments into measurable results. Doers bring urgency, focus, accountability, and a results-oriented willset (intentional drive) and mindset to their work.",
+        "Your Doer persona scored lowest in this assessment, revealing an opportunity to strengthen your execution-oriented cognitive posture (active thinking mode). This is not a limitation, but an opportunity to expand your cognitive and behavioral range.",
+        "Developing your Doer persona is not about changing who you are. It is about expanding your ability to engage the appropriate persona in response to what the moment requires."
+      ],
+      "strengths": [
+        {
+          "title": "Speed and Efficiency",
+          "text": "Practice transitioning from thought to action without unnecessary delays. Recognize when further discussion adds little value and action becomes necessary."
+        },
+        {
+          "title": "Results-Oriented",
+          "text": "Develop your ability to define measurable outcomes, establish clear priorities, and direct your energy toward meaningful completion."
+        },
+        {
+          "title": "Decisiveness",
+          "text": "Build confidence in making timely decisions without requiring absolute certainty or perfect conditions. Recognize when sufficient information exists to act."
+        },
+        {
+          "title": "Problem-Solving in Action",
+          "text": "Practice solving challenges as they arise. Recognize that action can reveal information and possibilities that thinking and planning alone cannot."
+        },
+        {
+          "title": "Focus and Determination",
+          "text": "Strengthen your will to follow through on commitments, maintain momentum, overcome distractions, and bring tasks to completion."
+        }
+      ],
+      "barrierIntro": "When your Doer persona is less expressed, you may experience:",
+      "barriers": [
+        "Excessive Exploration or Planning",
+        "Hesitation to Act Without Certainty",
+        "Difficulty Transitioning into Execution",
+        "Inconsistent Follow-Through"
+      ],
+      "perspectives": [
+        {
+          "title": "From a Dreamer perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They give ideas room to develop.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“Our ideas aren't becoming reality.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We keep exploring without moving forward.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Transforming possibilities into tangible outcomes."
+            }
+          ]
+        },
+        {
+          "title": "From a Planner perspective",
+          "items": [
+            {
+              "title": "Appreciation",
+              "text": "“They value thoughtful preparation.”"
+            },
+            {
+              "title": "Concern",
+              "text": "“We have a plan but lack momentum.”"
+            },
+            {
+              "title": "Stress Signal",
+              "text": "“We know what to do, but we haven't started.”"
+            },
+            {
+              "title": "Growth Opportunity",
+              "text": "Turning structured plans into accountable action."
+            }
+          ]
+        }
+      ],
+      "engageTitle": "When to engage your Doer persona",
+      "engage": [
+        "When sufficient information exists to act.",
+        "When a decision or commitment is required.",
+        "When continued discussion no longer adds value.",
+        "When action, accountability, momentum, or completion is needed."
+      ],
+      "reframe": "“I do not need to change who I am to expand what I am capable of. I can intentionally engage my Doer persona when the moment requires action, accountability, and completion.”"
+    }
+  }
+}

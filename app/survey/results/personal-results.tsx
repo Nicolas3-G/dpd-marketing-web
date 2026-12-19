@@ -5,6 +5,8 @@ import Link from "next/link";
 import { HiArrowDown, HiArrowLeft, HiArrowRight, HiCheck } from "react-icons/hi";
 import { PERSONAS, type Persona } from "../survey-data";
 import reports from "./mobile-reports.json";
+import combinedReports from "./combined-reports.json";
+import growthReports from "./growth-reports.json";
 
 const inset = "mx-5 sm:mx-[45px]";
 const label = "custom-label-bold uppercase tracking-[0.08em] text-brand-orange";
@@ -15,7 +17,7 @@ const reportLinks = [
   { id: "combination", title: "Your persona combination", description: "How your top two personas work together." },
   { id: "primary", title: "Your primary persona", description: "Explore the persona you naturally lead with." },
   { id: "secondary", title: "Your secondary persona", description: "Explore the persona that supports your primary." },
-  { id: "growth", title: "Your growth opportunity", description: "Practice your least-expressed persona." },
+  { id: "growth", title: "Your growth opportunity", description: growthReports.description },
   { id: "communication", title: "Communication playbook", description: "Connect more effectively with every persona." },
 ];
 
@@ -41,11 +43,11 @@ function Report({ index, id, title, description, children }: { index: number; id
 export function PersonalResults({ scores, maxScores, initialReport = null }: { scores: number[]; maxScores: number[]; initialReport?: string | null }) {
   const ranked = PERSONAS.map((persona, i) => ({ persona, score: scores[i], maximum: maxScores[i] })).sort((a, b) => b.score - a.score);
   const [primary, secondary, third] = ranked;
-  const combinationKey = `${primary.persona}+${secondary.persona}` as keyof typeof reports.combined;
-  const combination = reports.combined[combinationKey];
+  const combinationKey = `${primary.persona}+${secondary.persona}` as keyof typeof combinedReports.reports;
+  const combination = combinedReports.reports[combinationKey];
   const [communication, setCommunication] = useState<Persona>(PERSONAS[0]);
   const comm = reports.profiles[communication].communication;
-  const growth = reports.growth[third.persona];
+  const growth = growthReports.reports[third.persona];
 
   const [activeReport, setActiveReport] = useState<string | null>(initialReport);
   const [leavingReport, setLeavingReport] = useState<string | null>(null);
@@ -158,22 +160,24 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
       {shownReport === reportLinks[0].id && <Report index={0} {...reportLinks[0]}>
         <div className="space-y-8 rounded-2xl bg-white p-6 sm:p-9">
           <div>
-            <p className={label}>{primary.persona} + {secondary.persona}</p>
-            <h3 className="custom-xs-title-bold mt-4">{combination.title}</h3>
-            <p className="custom-body mt-4 max-w-3xl text-light">{combination["Core Identity"]}</p>
+            <p className={label}>{combination.title}</p>
+            <p className="custom-body mt-3 text-light">{combination.tagline}</p>
           </div>
-          <div className="grid gap-7 sm:grid-cols-2">
-            <Topic title="Strengths"><Text>{combination.Strengths}</Text></Topic>
-            <Topic title="Blind spots"><Text>{combination["Blind Spots"]}</Text></Topic>
-            <Topic title="What helps you thrive"><Text>{combination.Needs}</Text></Topic>
-            <Topic title="Your invoked stance"><Text>{combination["Invoked Stance"]}</Text></Topic>
-          </div>
-          <div className="grid gap-8 border-t border-custom-black/15 pt-8 sm:grid-cols-2">
-            <Topic title="Common inclinations"><BulletList items={combination["Common Inclinations"]} /></Topic>
-            <Topic title="Activated strengths"><BulletList items={combination["Activated Strengths"]} /></Topic>
-            <Topic title="Friction risks"><BulletList items={combination["Friction Risks"]} /></Topic>
-            <Topic title="Stretch points"><BulletList items={combination["Stretch Points"]} /></Topic>
-          </div>
+          <Topic title={combination.heading}>
+            {combination.introduction.map(paragraph => <Text key={paragraph}>{paragraph}</Text>)}
+          </Topic>
+          <Topic title="Strengths"><div className="grid gap-6 sm:grid-cols-2">{combination.strengths.map(item => <div key={item.title}><h4 className="custom-body-bold">{item.title}</h4><p className="custom-body mt-2 text-light">{item.text}</p></div>)}</div></Topic>
+          <Topic title="Challenges">
+            <Text>{combination.challengeIntro}</Text>
+            <ul className="space-y-3">{combination.challenges.map(item => <li key={item.title} className="custom-body"><strong>{item.title}: </strong><span className="text-light">{item.text}</span></li>)}</ul>
+          </Topic>
+          <Topic title="How other personas may perceive you">
+            <div className="rounded-xl bg-background p-5 sm:p-6">
+              <h4 className="custom-body-bold">{combination.perspective}</h4>
+              <ul className="mt-3 space-y-3">{combination.perceptions.map(item => <li key={item.title} className="custom-body"><strong>{item.title}: </strong><span className="text-light">{item.text}</span></li>)}</ul>
+            </div>
+          </Topic>
+          <Topic title="A useful reframe"><blockquote className="border-l-2 border-brand-orange pl-5 custom-body">{combination.reframe}</blockquote></Topic>
         </div>
       </Report>}
       {[primary, secondary].map(({ persona }, personaIndex) => {
@@ -190,11 +194,17 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
         </Report> : null;
       })}
       {shownReport === reportLinks[3].id && <Report index={3} {...reportLinks[3]}>
-        <div className="rounded-2xl bg-custom-black p-6 text-white sm:p-9"><p className="custom-label-bold uppercase tracking-[0.08em] text-brand-orange">Least expressed · {third.persona}</p><h3 className="custom-xs-title-bold mt-4">More range, not a fixed limitation.</h3><p className="custom-body mt-4 max-w-3xl text-white/75">Your {third.persona} persona scored lowest in this assessment. It is a posture you can practice, rather than an ability you don’t have.</p></div>
-        <div className="mt-6 columns-1 gap-5 md:columns-2">{growth.map(topic => <section key={topic.id} className="mb-5 break-inside-avoid rounded-2xl bg-white p-6 sm:p-8">
-          <h3 className="custom-xxs-title-bold text-custom-black">{topic.title}</h3>
-          <div className="mt-5 space-y-5">{topic.blocks.map((block, j) => <div key={j}>{block.label ? <h4 className="custom-label-bold mb-2 text-light">{block.label}</h4> : null}{"text" in block ? <Text>{block.text}</Text> : <BulletList items={block.items} />}</div>)}</div>
-        </section>)}</div>
+        <div className="space-y-8 rounded-2xl bg-white p-6 sm:p-9">
+          <Topic title={growth.title}>{growth.introduction.map(paragraph => <Text key={paragraph}>{paragraph}</Text>)}</Topic>
+          <Topic title="Strengths to develop"><div className="grid gap-6 sm:grid-cols-2">{growth.strengths.map(item => <div key={item.title}><h4 className="custom-body-bold">{item.title}</h4><p className="custom-body mt-2 text-light">{item.text}</p></div>)}</div></Topic>
+          <Topic title="Potential growth barriers"><Text>{growth.barrierIntro}</Text><BulletList items={growth.barriers} /></Topic>
+          <Topic title="How other personas may experience you"><div className="grid gap-5 md:grid-cols-2">{growth.perspectives.map((perspective, i) => <div key={perspective.title} className={`rounded-xl p-5 sm:p-6 ${i === 0 ? "bg-background" : "bg-custom-black text-white"}`}>
+            <h4 className="custom-body-bold">{perspective.title}</h4>
+            <ul className="mt-3 space-y-3">{perspective.items.map(item => <li key={item.title} className={`custom-body ${i === 0 ? "text-light" : "text-white/75"}`}><strong className={i === 0 ? "text-custom-black" : "text-white"}>{item.title}: </strong>{item.text}</li>)}</ul>
+          </div>)}</div></Topic>
+          <Topic title={growth.engageTitle}><BulletList items={growth.engage} /></Topic>
+          <Topic title="A useful reframe"><blockquote className="border-l-2 border-brand-orange pl-5 custom-body">{growth.reframe}</blockquote></Topic>
+        </div>
       </Report>}
       {shownReport === reportLinks[4].id && <Report index={4} {...reportLinks[4]}>
         <div className={tabsClass} role="group" aria-label="Choose a communication guide">{PERSONAS.map(persona => <button type="button" key={persona} aria-pressed={communication === persona} className={tabClass(communication === persona)} onClick={() => setCommunication(persona)}>{persona}</button>)}</div>
