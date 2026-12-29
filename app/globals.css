@@ -224,3 +224,19 @@ body {
   .personal-score-fill { animation: none; }
 }
 
+
+/* Native app provides its own navigation and safe-area insets. */
+.app-embed main { padding-top: 24px; }
+
+/* Android app embeds use the platform's Roboto family, including controls. */
+.app-embed-android {
+  --font-sans: Roboto, sans-serif;
+  --font-mono: Roboto, sans-serif;
+  font-family: Roboto, sans-serif;
+}
+.app-embed-android button,
+.app-embed-android input,
+.app-embed-android select,
+.app-embed-android textarea {
+  font-family: inherit;
+}

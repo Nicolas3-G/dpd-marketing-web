@@ -246,7 +246,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
   .deep dt { @apply custom-label-bold; text-transform:none; letter-spacing:0; margin-bottom:8px; }
   .coverage { padding-top:24px; gap:16px; }
   .tbl th { font-size:11px; letter-spacing:0; }
-  .tbl td { font-size:14px; padding:12px 6px; }
+  .tbl td { @apply custom-label; padding:12px 6px; }
   .friction,.personas,.why-grid { display:grid; gap:20px; }
   .fcard,.pcard,.why-card,.example,.mode { background:white; border:0; border-radius:16px; padding:28px; gap:18px; }
   .fcard h3,.pcard h3,.why-card h3,.mode h3 { @apply custom-xxs-title-bold; }
@@ -353,7 +353,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-form .entry-heading .hint { margin-top:8px; }
 .team-form .field select { display:block; width:100%; min-width:0; height:48px; padding:10px 12px; background:var(--form-input-background); color:var(--fg); border:1px solid var(--line); border-radius:8px; font:16px Helvetica,Arial,sans-serif; }
 .team-form .field select:disabled { color:var(--muted); opacity:.65; }
-.team-form .entry-error { color:var(--orange); font-size:14px; }
+.team-form .entry-error { color:var(--orange); @apply custom-label; }
 .team-form .entry-error:empty { display:none; }
 .team-form .entry-actions { display:flex; flex-wrap:wrap; gap:12px; }
 .team-form .team-roster-panel { min-width:0; display:flex; flex-direction:column; gap:24px; }
@@ -367,7 +367,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-form .member-personas dd { margin:0; font-size:16px; font-weight:700; }
 .team-form .member-personas div:first-child dd { color:var(--orange); }
 .team-form .member-actions { display:flex; gap:20px; padding-top:16px; border-top:1px solid var(--line); }
-.team-form .member-actions button { background:transparent; border:0; color:var(--muted); font:700 14px Helvetica,Arial,sans-serif; cursor:pointer; padding:4px 0; }
+.team-form .member-actions button { background:transparent; border:0; color:var(--muted); @apply custom-label-bold; font-family:Helvetica,Arial,sans-serif; cursor:pointer; padding:4px 0; }
 .team-form .member-actions .member-edit { color:var(--orange); }
 .team-form .roster-empty { grid-column:1/-1; min-height:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; gap:16px; border:1px dashed var(--gray-light); border-radius:16px; color:var(--muted); }
 .team-form .roster-empty h3 { font-size:22px; color:var(--fg); }
@@ -395,7 +395,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-form .member-name { font-size:16px; }
 .team-form .member-personas { flex-direction:row; gap:24px; }
 .team-form .member-personas dt { font-size:11px; margin-bottom:3px; }
-.team-form .member-personas dd { font-size:14px; }
+.team-form .member-personas dd { @apply custom-label; }
 .team-form .member-actions { padding:0; border:0; gap:14px; }
 .team-form .member-actions button { font-size:12px; }
 @media(max-width:639px) {
@@ -415,9 +415,9 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 }
 
 .team-form .persona-choice-field { border:0; margin:0; padding:0; min-width:0; }
-.team-form .persona-choice-field legend { font-size:14px; font-weight:700; color:var(--muted); margin-bottom:10px; }
+.team-form .persona-choice-field legend { @apply custom-label; font-weight:700; color:var(--muted); margin-bottom:10px; }
 .team-form .persona-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.team-form .persona-choice { min-width:0; min-height:46px; padding:10px 6px; border:1px solid var(--line); border-radius:10px; background:var(--form-input-background); color:var(--fg); font:700 14px Helvetica,Arial,sans-serif; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+.team-form .persona-choice { min-width:0; min-height:46px; padding:10px 6px; border:1px solid var(--line); border-radius:10px; background:var(--form-input-background); color:var(--fg); @apply custom-label-bold; font-family:Helvetica,Arial,sans-serif; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
 .team-form .persona-choice:hover:not(:disabled) { border-color:var(--orange); }
 .team-form .persona-choice[aria-checked="true"] { background:var(--orange); border-color:var(--orange); color:white; }
 .team-form .persona-choice:disabled { opacity:.35; cursor:not-allowed; }
@@ -491,7 +491,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
   display:flex; align-items:center; justify-content:center; gap:10px;
   min-height:110px; width:100%; padding:16px; border:1px dashed var(--gray-light);
   border-radius:12px; background:transparent; color:var(--muted);
-  font:700 14px Helvetica,Arial,sans-serif; cursor:pointer;
+  @apply custom-label-bold; font-family:Helvetica,Arial,sans-serif; cursor:pointer;
   transition:border-color .2s,background .2s,color .2s;
 }
 .team-form .roster-add-card span:first-child { font-size:24px; font-weight:400; color:var(--orange); }
@@ -525,9 +525,9 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-results .posture-chart { margin:0; width:100%; max-width:270px; justify-self:center; }
 .team-results .posture-chart svg { display:block; width:220px; max-width:100%; margin:0 auto 16px; }
 .team-results .chart-percent { fill:var(--custom-black); font:700 36px Helvetica,Arial,sans-serif; letter-spacing:-1.5px; }
-.team-results .chart-persona { fill:var(--muted); font:500 14px Helvetica,Arial,sans-serif; }
+.team-results .chart-persona { fill:var(--muted); @apply custom-label; font-weight:500; font-family:Helvetica,Arial,sans-serif; }
 .team-results .chart-legend { display:flex; flex-direction:column; gap:10px; }
-.team-results .chart-legend-item { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+.team-results .chart-legend-item { display:flex; align-items:center; gap:8px; @apply custom-label; color:var(--muted); }
 .team-results .chart-legend-item strong { margin-left:auto; color:var(--fg); }
 .team-results .chart-legend-item.is-leading { color:var(--orange); font-weight:700; }
 .team-results .chart-legend-item.is-leading strong { color:var(--orange); }
@@ -555,7 +555,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
 .team-results .meeting-timeline { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:12px 0 20px; }
 .team-results .meeting-timeline::before { content:""; position:absolute; left:10%; right:10%; top:22px; height:1px; background:var(--line); }
-.team-results .meeting-timeline button { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; border:0; padding:0; background:transparent; color:var(--muted); font:700 14px Helvetica,Arial,sans-serif; cursor:pointer; }
+.team-results .meeting-timeline button { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; border:0; padding:0; background:transparent; color:var(--muted); @apply custom-label-bold; font-family:Helvetica,Arial,sans-serif; cursor:pointer; }
 .team-results .timeline-number { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:var(--background); transition:background .2s,color .2s; }
 .team-results .meeting-timeline button[aria-selected="true"] { color:var(--custom-black); }
 .team-results .meeting-timeline button[aria-selected="true"] .timeline-number { background:var(--custom-black); border-color:var(--custom-black); color:white; }
@@ -639,7 +639,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-results .script-chat-heading { display:flex; align-items:center; gap:16px; padding:24px 32px; border-bottom:1px solid var(--line); }
 .team-results .script-chat-icon { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--background); color:var(--orange); font-size:22px; }
 .team-results .script-chat-title { font-size:18px; font-weight:700; color:var(--fg); }
-.team-results .script-chat-subtitle { font-size:14px; color:var(--muted); margin-top:4px; }
+.team-results .script-chat-subtitle { @apply custom-label; color:var(--muted); margin-top:4px; }
 .team-results .script { list-style:none; margin:0; padding:32px; border-radius:0; gap:20px; background:white; }
 .team-results .script-message { display:flex; align-items:flex-end; gap:12px; }
 .team-results .script-avatar { display:flex; align-items:center; justify-content:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--custom-black); color:white; font-size:12px; font-weight:700; }
@@ -667,7 +667,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(max-width:639px) {
   .team-results .script { padding:16px; gap:8px; }
   .team-results .script-bubble { padding:10px 14px; }
-  .team-results .script-bubble p { font-size:14px; line-height:1.5; }
+  .team-results .script-bubble p { @apply custom-label; line-height:1.5; }
 }
 
 /* Slack-style grouped messages, without speech-bubble containers. */
@@ -686,17 +686,17 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
   .team-results .script { padding:16px; }
   .team-results .script-message { grid-template-columns:28px minmax(0,1fr); gap:10px; padding:6px 0; }
   .team-results .script-avatar { width:28px; height:28px; }
-  .team-results .script-bubble p { font-size:14px; }
+  .team-results .script-bubble p { @apply custom-label; }
 }
 
-.team-results .script-typing { display:flex; align-items:center; gap:10px; padding:10px 0 10px 44px; color:var(--muted); font:14px Helvetica,Arial,sans-serif; }
+.team-results .script-typing { display:flex; align-items:center; gap:10px; padding:10px 0 10px 44px; color:var(--muted); @apply custom-label; font-family:Helvetica,Arial,sans-serif; }
 .team-results .typing-dots { display:flex; align-items:center; gap:4px; }
 .team-results .typing-dots i { width:5px; height:5px; border-radius:50%; background:var(--gray-light); animation:manager-typing 1.2s ease-in-out infinite; }
 .team-results .typing-dots i:nth-child(2) { animation-delay:.15s; }
 .team-results .typing-dots i:nth-child(3) { animation-delay:.3s; }
 @keyframes manager-typing { 0%,60%,100% { opacity:.35; transform:translateY(0); } 30% { opacity:1; transform:translateY(-3px); } }
 
-.team-results #coverage .breakdown-persona { font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--fg); padding:12px 6px; border-top:1px solid var(--line); }
+.team-results #coverage .breakdown-persona { @apply custom-label; font-weight:700; letter-spacing:0; text-transform:none; color:var(--fg); padding:12px 6px; border-top:1px solid var(--line); }
 @media(max-width:639px) {
   .team-results #coverage .tbl { overflow:visible; }
   .team-results #coverage table { display:block; }
@@ -754,8 +754,8 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .team-form .persona-member-card .member-name { font-size:18px; }
 .team-form .persona-member-card .member-personas dt { font-size:13px; }
 .team-form .persona-member-card .member-personas dd { font-size:16px; }
-.team-form .persona-member-card .member-actions button { font-size:14px; }
-.team-form .persona-member-card .mnum { font-size:14px; }
+.team-form .persona-member-card .member-actions button { @apply custom-label; }
+.team-form .persona-member-card .mnum { @apply custom-label; }
 
 
 .team-form .roster-add-card { align-items:center; }

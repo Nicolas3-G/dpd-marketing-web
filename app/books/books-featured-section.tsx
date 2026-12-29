@@ -55,7 +55,7 @@ export function BooksFeaturedSection() {
           <p className="mt-4 custom-body text-custom-black">
             {description}
           </p>
-          <dl className="mt-5 flex flex-col gap-2 border-t border-custom-black/10 pt-5 text-sm sm:text-base">
+          <dl className="mt-5 flex flex-col gap-2 border-t border-custom-black/10 pt-5 custom-label sm:text-base">
             <div className="flex flex-wrap gap-x-2 gap-y-1">
               <dt className="custom-body-bold text-custom-black">Author</dt>
               <dd>

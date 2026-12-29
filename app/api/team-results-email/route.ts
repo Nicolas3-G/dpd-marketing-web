@@ -6,7 +6,14 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) {
+  const requestUrl = new URL(request.url);
+  const host = request.headers.get("host");
+  // Next.js can normalize the development URL's hostname to localhost.
+  const localOrigin = process.env.NODE_ENV === "development" &&
+    /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host ?? "")
+    ? `${requestUrl.protocol}//${host}`
+    : null;
+  if (origin && origin !== requestUrl.origin && origin !== localOrigin) {
     return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   }
   let body;

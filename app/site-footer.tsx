@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { FaLinkedinIn, FaSpotify } from "react-icons/fa6";
 
 import { useScrollScrubVideo } from "@/lib/use-scroll-scrub-video";
@@ -66,7 +67,21 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
+const defaultFooterVideo = "/videos/footer-video.mp4";
+const surveyFooterVideo = "/videos/survey-footer-video.mp4";
+
 export function SiteFooter() {
+  const pathname = usePathname();
+  const videoSrc = pathname === "/survey" || pathname === "/survey/results"
+    ? surveyFooterVideo
+    : defaultFooterVideo;
+
+  // Layouts persist across client navigation. Remount the scrubber so its video
+  // ref and scroll measurements belong to the destination page.
+  return <FooterContent key={pathname} videoSrc={videoSrc} />;
+}
+
+function FooterContent({ videoSrc }: { videoSrc: string }) {
   const { triggerRef: sectionRef, videoRef } = useScrollScrubVideo<HTMLElement>({
     durationMultiplier: 2,
     seekToScrollProgress: false,
@@ -85,7 +100,8 @@ export function SiteFooter() {
       >
         <video
           ref={videoRef}
-          src="/videos/footer-video.mp4"
+          src={videoSrc}
+          poster={videoSrc === surveyFooterVideo ? "/videos/survey-footer-poster.jpg" : undefined}
           muted
           playsInline
           preload="auto"
@@ -99,7 +115,7 @@ export function SiteFooter() {
               <h2 className="custom-lg-title">
                 See it in action.
               </h2>
-              <p className="mx-auto mt-6 max-w-3xl custom-body text-white-light sm:mt-8">
+              <p className={`mx-auto mt-6 max-w-3xl custom-body ${videoSrc === surveyFooterVideo ? "text-white" : "text-white-light"} sm:mt-8`}>
                 Experience DPD: a Persona-Based Cognitive Alignment practice
                 personalized to your goals, metrics, and team.
               </p>

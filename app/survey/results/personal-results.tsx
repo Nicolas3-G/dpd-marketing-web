@@ -11,10 +11,12 @@ import growthReports from "./growth-reports.json";
 const inset = "mx-5 sm:mx-[45px]";
 const label = "custom-label-bold uppercase tracking-[0.08em] text-brand-orange";
 const body = "custom-body text-custom-black";
+const growthSupplementIds = [
+  "worldView", "thirdPersonaReflectionPrompts", "coreQuestions", "practiceRituals",
+];
 const tabsClass = "flex flex-wrap gap-2";
 const tabClass = (selected: boolean) => `rounded-full border px-5 py-3 custom-label-bold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-black ${selected ? "border-custom-black bg-custom-black text-white" : "border-gray-card-border bg-white text-custom-black hover:border-custom-black"}`;
 const reportLinks = [
-  { id: "combination", title: "Your persona combination", description: "How your top two personas work together." },
   { id: "primary", title: "Your primary persona", description: "Explore the persona you naturally lead with." },
   { id: "secondary", title: "Your secondary persona", description: "Explore the persona that supports your primary." },
   { id: "growth", title: "Your growth opportunity", description: growthReports.description },
@@ -40,7 +42,7 @@ function Report({ index, id, title, description, children }: { index: number; id
   </section>;
 }
 
-export function PersonalResults({ scores, maxScores, initialReport = null }: { scores: number[]; maxScores: number[]; initialReport?: string | null }) {
+export function PersonalResults({ scores, maxScores, initialReport = null, embedded = false }: { scores: number[]; maxScores: number[]; initialReport?: string | null; embedded?: boolean }) {
   const ranked = PERSONAS.map((persona, i) => ({ persona, score: scores[i], maximum: maxScores[i] })).sort((a, b) => b.score - a.score);
   const [primary, secondary, third] = ranked;
   const combinationKey = `${primary.persona}+${secondary.persona}` as keyof typeof combinedReports.reports;
@@ -48,8 +50,11 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
   const [communication, setCommunication] = useState<Persona>(PERSONAS[0]);
   const comm = reports.profiles[communication].communication;
   const growth = growthReports.reports[third.persona];
+  const growthSupplements = growthSupplementIds
+    .map(id => reports.growth[third.persona].find(topic => topic.id === id))
+    .filter(topic => topic !== undefined);
 
-  const [activeReport, setActiveReport] = useState<string | null>(initialReport);
+  const [activeReport, setActiveReport] = useState<string | null>(initialReport === "combination" ? null : initialReport);
   const [leavingReport, setLeavingReport] = useState<string | null>(null);
   const [transitioning, setTransitioning] = useState(false);
   const browserRef = useRef<HTMLDivElement>(null);
@@ -73,7 +78,7 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
   useEffect(() => {
     const restoreReport = () => {
       const requested = new URL(window.location.href).searchParams.get("report");
-      const id = reportLinks.slice(1).some(report => report.id === requested) ? requested : null;
+      const id = reportLinks.some(report => report.id === requested) ? requested : null;
       if (id === activeReport) return;
       if (id === "communication") setCommunication(PERSONAS[0]);
       setLeavingReport(activeReport);
@@ -123,15 +128,17 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
   }, [activeReport, transitioning]);
   const shownReport = activeReport ?? leavingReport;
 
+  const reportInset = embedded ? "mx-6 min-[600px]:mx-12" : inset;
+
   return <main className="overflow-x-clip bg-background pt-28 text-custom-black sm:pt-36">
-    <section className={`${inset} grid items-center gap-10 pb-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,.8fr)] lg:gap-20 sm:pb-20`}>
+    <section className={`${reportInset} grid items-center gap-10 pb-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,.8fr)] lg:gap-20 sm:pb-20`}>
       <div>
         <p className={label}>Your full DPD results</p>
         <h1 className="custom-lg-title-bold mt-5">{primary.persona}<br /><span className="text-brand-orange"><span className="inline-block" aria-hidden="true">+</span><span className="sr-only">plus</span> {secondary.persona}</span></h1>
         <p className="custom-body mt-5 max-w-2xl text-light">Your primary persona is where you tend to start; your secondary adds another way to contribute. You can practice all three.</p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <button type="button" onClick={() => document.getElementById("report-browser")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })} className="inline-flex h-14 items-center gap-3 rounded-full bg-brand-orange px-7 custom-label-bold text-white transition hover:bg-brand-orange-hover">Explore your profile <HiArrowDown aria-hidden className="size-5" /></button>
-          <Link href="/survey#assessment" className="inline-flex h-14 items-center gap-2 px-2 custom-label-bold">Retake survey <HiArrowRight aria-hidden className="size-4" /></Link>
+          <button type="button" onClick={() => document.getElementById("combined-readout")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })} className="inline-flex h-14 items-center gap-3 rounded-full bg-brand-orange px-7 custom-label-bold text-white transition hover:bg-brand-orange-hover">Explore your profile <HiArrowDown aria-hidden className="size-5" /></button>
+          {!embedded && <Link href="/survey#assessment" className="inline-flex h-14 items-center gap-2 px-2 custom-label-bold">Retake survey <HiArrowRight aria-hidden className="size-4" /></Link>}
         </div>
       </div>
       <aside className="rounded-2xl bg-custom-black p-7 text-white sm:p-9" aria-label="Your ranked persona scores">
@@ -144,21 +151,10 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
       </aside>
     </section>
 
-    <section id="report-browser" className={`${inset} scroll-mt-28 pb-16 sm:pb-24`} aria-labelledby="reports-title">
-      <div ref={browserRef} className="personal-report-browser relative grid">
-      <div ref={selectionRef} inert={activeReport !== null || transitioning} className={`col-start-1 row-start-1 min-w-0 ${activeReport && !transitioning ? "hidden" : ""}`}>
-        <div className="border-t border-custom-black/15 py-10 sm:py-14"><p className={label}>Go a little deeper</p><h2 id="reports-title" tabIndex={-1} className="custom-sm-title mt-3 outline-none">Your results, at your pace.</h2><p className="custom-body mt-4 max-w-2xl text-light">Choose a report to explore your profile in more detail.</p></div>
-        <div className="grid gap-5 pb-10 sm:grid-cols-2">{reportLinks.map((report, i) => <button key={report.id} type="button" onClick={() => exploreReport(report.id)} className="group flex min-h-60 flex-col items-start rounded-2xl border border-custom-black/10 bg-white p-7 text-left transition hover:border-custom-black focus-visible:outline-2 focus-visible:outline-offset-4 sm:p-9">
-          <span className="custom-label-bold text-brand-orange">0{i + 1}</span>
-          <h3 className="custom-xs-title-bold mt-6">{report.title}</h3>
-          <p className="custom-body mt-3 text-light">{report.description}</p>
-          <HiArrowRight aria-hidden className="mt-7 size-6 self-end transition-transform group-hover:translate-x-1" />
-        </button>)}</div>
-      </div>
-      <div ref={reportRef} inert={!activeReport || transitioning} className={`col-start-1 row-start-1 min-w-0 ${!activeReport && !transitioning ? "hidden" : ""}`}>
-        <button type="button" onClick={() => exploreReport(null)} className="mb-8 inline-flex items-center gap-3 rounded-full border border-custom-black/20 px-5 py-3 custom-label-bold transition hover:bg-custom-black hover:text-white"><HiArrowLeft aria-hidden className="size-5" />All reports</button>
-      {shownReport === reportLinks[0].id && <Report index={0} {...reportLinks[0]}>
+    <div className={`${reportInset} scroll-mt-28`} id="combined-readout">
+      <Report index={0} id="combination" title="Your persona combination" description="How your top two personas work together.">
         <div className="space-y-8 rounded-2xl bg-white p-6 sm:p-9">
+          <Text>{combinedReports.introduction}</Text>
           <div>
             <p className={label}>{combination.title}</p>
             <p className="custom-body mt-3 text-light">{combination.tagline}</p>
@@ -174,39 +170,62 @@ export function PersonalResults({ scores, maxScores, initialReport = null }: { s
           <Topic title="How other personas may perceive you">
             <div className="rounded-xl bg-background p-5 sm:p-6">
               <h4 className="custom-body-bold">{combination.perspective}</h4>
-              <ul className="mt-3 space-y-3">{combination.perceptions.map(item => <li key={item.title} className="custom-body"><strong>{item.title}: </strong><span className="text-light">{item.text}</span></li>)}</ul>
+              <ul className="mt-3 space-y-3">{combination.perceptions.map(item => <li key={item.title} className="custom-body text-custom-black"><strong>{item.title}: </strong>{item.text}</li>)}</ul>
             </div>
           </Topic>
           <Topic title="A useful reframe"><blockquote className="border-l-2 border-brand-orange pl-5 custom-body">{combination.reframe}</blockquote></Topic>
         </div>
-      </Report>}
+      </Report>
+    </div>
+
+    <section id="report-browser" className={`${reportInset} scroll-mt-28 pb-16 sm:pb-24`} aria-labelledby="reports-title">
+      <div ref={browserRef} className="personal-report-browser relative grid">
+      <div ref={selectionRef} inert={activeReport !== null || transitioning} className={`col-start-1 row-start-1 min-w-0 ${activeReport && !transitioning ? "hidden" : ""}`}>
+        <div className="border-t border-custom-black/15 py-10 sm:py-14"><p className={label}>Go a little deeper</p><h2 id="reports-title" tabIndex={-1} className="custom-sm-title mt-3 outline-none">Your results, at your pace.</h2><p className="custom-body mt-4 max-w-2xl text-light">Choose a report to explore your profile in more detail.</p></div>
+        <div className="grid gap-5 pb-10 sm:grid-cols-2">{reportLinks.map((report, i) => <button key={report.id} type="button" onClick={() => exploreReport(report.id)} className="group flex min-h-60 flex-col items-start rounded-2xl border border-custom-black/10 bg-white p-7 text-left transition hover:border-custom-black focus-visible:outline-2 focus-visible:outline-offset-4 sm:p-9">
+          <span className="custom-label-bold text-brand-orange">0{i + 1}</span>
+          <h3 className="custom-xs-title-bold mt-6">{report.title}</h3>
+          <p className="custom-body mt-3 text-light">{report.description}</p>
+          <HiArrowRight aria-hidden className="mt-7 size-6 self-end transition-transform group-hover:translate-x-1" />
+        </button>)}</div>
+      </div>
+      <div ref={reportRef} inert={!activeReport || transitioning} className={`col-start-1 row-start-1 min-w-0 ${!activeReport && !transitioning ? "hidden" : ""}`}>
+        <button type="button" onClick={() => exploreReport(null)} className="mb-8 inline-flex items-center gap-3 rounded-full border border-custom-black/20 px-5 py-3 custom-label-bold transition hover:bg-custom-black hover:text-white"><HiArrowLeft aria-hidden className="size-5" />All reports</button>
+
       {[primary, secondary].map(({ persona }, personaIndex) => {
-        const report = reportLinks[personaIndex + 1];
+        const report = reportLinks[personaIndex];
         const profile = reports.profiles[persona];
         return shownReport === report.id ? <Report key={report.id} index={personaIndex + 1} {...report}>
         <div className="space-y-8 rounded-2xl bg-white p-6 sm:p-9">
           <Topic title={`Your ${persona} persona`}><Text>{profile.summary}</Text></Topic>
           <Topic title="Strengths"><div className="grid gap-6 sm:grid-cols-2">{profile.strengths.map(item => <div key={item.title}><h4 className="custom-body-bold">{item.title}</h4><p className="custom-body mt-2 text-light">{item.text}</p></div>)}</div></Topic>
           <Topic title="Challenges"><Text>{profile.challenge.text}</Text><BulletList items={profile.challenge.list} /></Topic>
-          <Topic title="How other personas may perceive you"><div className="grid gap-5 md:grid-cols-2">{Object.entries(profile.perceivedBy).map(([other, perceptions], perspectiveIndex) => <div key={other} className={`rounded-xl p-5 sm:p-6 ${perspectiveIndex === 0 ? "bg-background" : "bg-custom-black text-white"}`}><h4 className="custom-body-bold">From a {other} perspective</h4><ul className="mt-3 space-y-3">{perceptions.map((item, i) => <li key={i} className={`custom-body ${perspectiveIndex === 0 ? "text-light" : "text-white/75"}`}><strong className={perspectiveIndex === 0 ? "text-custom-black" : "text-white"}>{item.bold}: </strong>{item.text}</li>)}</ul></div>)}</div></Topic>
+          <Topic title="How other personas may perceive you"><div className="grid gap-5 md:grid-cols-2">{Object.entries(profile.perceivedBy).map(([other, perceptions], perspectiveIndex) => <div key={other} className={`rounded-xl p-5 sm:p-6 ${perspectiveIndex === 0 ? "bg-background" : "bg-custom-black text-white"}`}><h4 className="custom-body-bold">From a {other} perspective</h4><ul className="mt-3 space-y-3">{perceptions.map((item, i) => <li key={i} className={`custom-body ${perspectiveIndex === 0 ? "text-custom-black" : "text-white"}`}><strong className={perspectiveIndex === 0 ? "text-custom-black" : "text-white"}>{item.bold}: </strong>{item.text}</li>)}</ul></div>)}</div></Topic>
           <Topic title="A useful reframe"><blockquote className="border-l-2 border-brand-orange pl-5 custom-body">{profile.reframe}</blockquote></Topic>
         </div>
         </Report> : null;
       })}
-      {shownReport === reportLinks[3].id && <Report index={3} {...reportLinks[3]}>
+      {shownReport === reportLinks[2].id && <Report index={3} {...reportLinks[2]}>
         <div className="space-y-8 rounded-2xl bg-white p-6 sm:p-9">
           <Topic title={growth.title}>{growth.introduction.map(paragraph => <Text key={paragraph}>{paragraph}</Text>)}</Topic>
           <Topic title="Strengths to develop"><div className="grid gap-6 sm:grid-cols-2">{growth.strengths.map(item => <div key={item.title}><h4 className="custom-body-bold">{item.title}</h4><p className="custom-body mt-2 text-light">{item.text}</p></div>)}</div></Topic>
           <Topic title="Potential growth barriers"><Text>{growth.barrierIntro}</Text><BulletList items={growth.barriers} /></Topic>
           <Topic title="How other personas may experience you"><div className="grid gap-5 md:grid-cols-2">{growth.perspectives.map((perspective, i) => <div key={perspective.title} className={`rounded-xl p-5 sm:p-6 ${i === 0 ? "bg-background" : "bg-custom-black text-white"}`}>
             <h4 className="custom-body-bold">{perspective.title}</h4>
-            <ul className="mt-3 space-y-3">{perspective.items.map(item => <li key={item.title} className={`custom-body ${i === 0 ? "text-light" : "text-white/75"}`}><strong className={i === 0 ? "text-custom-black" : "text-white"}>{item.title}: </strong>{item.text}</li>)}</ul>
+            <ul className="mt-3 space-y-3">{perspective.items.map(item => <li key={item.title} className={`custom-body ${i === 0 ? "text-custom-black" : "text-white"}`}><strong className={i === 0 ? "text-custom-black" : "text-white"}>{item.title}: </strong>{item.text}</li>)}</ul>
           </div>)}</div></Topic>
           <Topic title={growth.engageTitle}><BulletList items={growth.engage} /></Topic>
           <Topic title="A useful reframe"><blockquote className="border-l-2 border-brand-orange pl-5 custom-body">{growth.reframe}</blockquote></Topic>
         </div>
+        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2">{growthSupplements.map(topic => <section key={topic.id} aria-labelledby={`growth-${topic.id}-title`} className="rounded-2xl bg-white p-6 sm:p-8">
+          <h3 id={`growth-${topic.id}-title`} className="custom-xxs-title-bold text-custom-black">{topic.title}</h3>
+          <div className="mt-5 space-y-5">{topic.blocks.filter(block => "text" in block ? Boolean(block.text?.trim()) : block.items.length > 0).map((block, i) => <div key={i}>
+            {block.label ? <h4 className="custom-label-bold mb-2 text-light">{block.label}</h4> : null}
+            {"text" in block ? <Text>{block.text}</Text> : <BulletList items={block.items} />}
+          </div>)}</div>
+        </section>)}</div>
       </Report>}
-      {shownReport === reportLinks[4].id && <Report index={4} {...reportLinks[4]}>
+      {shownReport === reportLinks[3].id && <Report index={4} {...reportLinks[3]}>
         <div className={tabsClass} role="group" aria-label="Choose a communication guide">{PERSONAS.map(persona => <button type="button" key={persona} aria-pressed={communication === persona} className={tabClass(communication === persona)} onClick={() => setCommunication(persona)}>{persona}</button>)}</div>
         <div className="mt-6 rounded-2xl bg-white p-6 sm:p-9" key={communication}>
           <h3 className="custom-xs-title-bold">Connecting with a {communication}</h3>

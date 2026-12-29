@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const fieldClass =
-  "w-full rounded-md border-[1.5px] border-white-light bg-white px-3 py-2.5 text-sm text-custom-black outline-none transition-shadow placeholder:text-gray-card-text/50 focus:border-white-light focus:ring-2 focus:ring-gray-card-border/20";
+  "w-full rounded-md border-[1.5px] border-white-light bg-white px-3 py-2.5 custom-label text-custom-black outline-none transition-shadow placeholder:text-gray-card-text/50 focus:border-white-light focus:ring-2 focus:ring-gray-card-border/20";
 
 const labelClass = "custom-label capitalize text-gray-light";
 
@@ -148,7 +148,7 @@ export function ContactForm() {
         />
       </div>
       {errorMessage ? (
-        <p className="text-center text-sm text-rose-600" role="alert">
+        <p className="text-center custom-label text-rose-600" role="alert">
           {errorMessage}
         </p>
       ) : null}

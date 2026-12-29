@@ -32,7 +32,7 @@ export function BlogFeaturedPost({ post }: { post: BlogPost }) {
             </div>
             <Link
               href={getPostHref(post.slug)}
-              className="group relative inline-flex w-fit items-center gap-2.5 overflow-hidden rounded-full bg-brand-orange px-5 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group relative inline-flex w-fit items-center gap-2.5 overflow-hidden rounded-full bg-brand-orange px-5 py-2 custom-label-bold text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <span
                 className="pointer-events-none absolute inset-0 translate-x-full rounded-full bg-[linear-gradient(to_left,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.34)_25%,rgba(0,0,0,0.1)_55%,transparent_100%)] transition-transform duration-1000 ease-out will-change-transform group-hover:translate-x-0"

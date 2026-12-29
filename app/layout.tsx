@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -17,11 +18,14 @@ export const metadata: Metadata = {
 // changes (rotation/real resize), never on height-only browser-UI churn.
 const stableVhScript = `(function(){var d=document.documentElement;var w=window.innerWidth;function set(){d.style.setProperty("--stable-vh",window.innerHeight+"px")}set();window.addEventListener("resize",function(){if(window.innerWidth===w)return;w=window.innerWidth;set()})})();`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const requestHeaders = await headers();
+  const embedded = requestHeaders.get("x-dpd-app-embed") === "1";
+  const androidEmbed = embedded && requestHeaders.get("x-dpd-android-embed") === "1";
   return (
     <html
       lang="en"
@@ -32,10 +36,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: stableVhScript }} />
       </head>
-      <body className="min-h-full flex flex-col">
-        <SiteHeader />
+      <body className={`min-h-full flex flex-col${embedded ? " app-embed" : ""}${androidEmbed ? " app-embed-android" : ""}`}>
+        {!embedded && <SiteHeader />}
         {children}
-        <SiteFooter />
+        {!embedded && <SiteFooter />}
         <Analytics />
       </body>
     </html>
