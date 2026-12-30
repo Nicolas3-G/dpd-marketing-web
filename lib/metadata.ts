@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const SITE_NAME = "DPDing";
+const SITE_NAME = "DPD Framework";
 
-/** Browser tab title: `DPDing | {page}`. */
+/** Browser tab title: `DPD Framework | {page}`. */
 export function pageTitle(page: string): string {
   return `${SITE_NAME} | ${page}`;
 }

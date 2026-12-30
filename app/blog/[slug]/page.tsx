@@ -55,7 +55,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: getPostHref(post.slug),
-      siteName: "DPDing",
+      siteName: "DPD Framework",
       title: post.title,
       description,
       authors: post.author ? [post.author] : undefined,
