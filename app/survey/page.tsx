@@ -53,7 +53,7 @@ export default function SurveyPage() {
               Get Started
             </Link>
             <p className="custom-label text-custom-black">
-              About 15–20 minutes · No account required to start
+              About 5–8 minutes · No account required to start
             </p>
           </div>
         </div>
